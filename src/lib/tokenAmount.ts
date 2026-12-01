@@ -28,9 +28,13 @@ export const isTokenAmountInput = (
 };
 
 // Reads a lone comma as the decimal separator, as comma-locale decimal keypads
-// type it. Other text is unchanged.
+// type it. Pasted text with a comma before exactly three digits ("1,000") could
+// hold a thousands separator, so it is left as is and the field refuses it.
+// Typing never reaches that check: "1," becomes "1." on the comma keystroke.
 export const normalizeTokenAmountInput = (raw: string): string =>
-  !raw.includes(".") && raw.split(",").length === 2
+  !raw.includes(".") &&
+  raw.split(",").length === 2 &&
+  !/^[1-9]\d{0,2},\d{3}$/.test(raw)
     ? raw.replace(",", ".")
     : raw;
 

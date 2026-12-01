@@ -78,6 +78,26 @@ describe("normalizeTokenAmountInput", () => {
     expect(normalizeTokenAmountInput("1,000,000")).toBe("1,000,000");
   });
 
+  it("leaves a comma before exactly three digits unchanged, so the field refuses it", () => {
+    expect(normalizeTokenAmountInput("1,000")).toBe("1,000");
+    expect(isTokenAmountEdit("", normalizeTokenAmountInput("1,000"), 6)).toBe(
+      false
+    );
+    expect(normalizeTokenAmountInput("12,345")).toBe("12,345");
+    expect(normalizeTokenAmountInput("123,456")).toBe("123,456");
+    expect(normalizeTokenAmountInput("1234,567")).toBe("1234.567");
+    expect(normalizeTokenAmountInput("1,0000")).toBe("1.0000");
+    expect(normalizeTokenAmountInput("1,00")).toBe("1.00");
+  });
+
+  it("reads a trailing comma as the decimal separator as the user types", () => {
+    expect(normalizeTokenAmountInput("1,")).toBe("1.");
+  });
+
+  it("reads a comma after a zero as the decimal separator", () => {
+    expect(normalizeTokenAmountInput("0,125")).toBe("0.125");
+  });
+
   it("gives an edit the field accepts for a comma decimal", () => {
     expect(isTokenAmountEdit("1", normalizeTokenAmountInput("1,5"), 6)).toBe(
       true
