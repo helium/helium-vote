@@ -242,6 +242,7 @@ export const Proposal: FC<{
   const pKey = useMemo(() => new PublicKey(proposalKey), [proposalKey]);
   const {
     voted,
+    isForeign,
     completed,
     isCancelled,
     noVotingPower,
@@ -360,9 +361,18 @@ export const Proposal: FC<{
                           </div>
                         </div>
                       )}
+                      {isForeign && !completed && (
+                        <div className="flex flex-col p-3 rounded-sm bg-slate-500">
+                          <p>
+                            This proposal belongs to another organization.
+                            Positions in this registrar cannot vote on it.
+                          </p>
+                        </div>
+                      )}
                       {connected &&
                         !noVotingPower &&
                         !completed &&
+                        !isForeign &&
                         proposal &&
                         votingResults && (
                           <VoteOptions

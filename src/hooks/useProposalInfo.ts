@@ -11,6 +11,7 @@ import { useWallet } from "@/hooks/useWallet";
 import { PublicKey } from "@solana/web3.js";
 import BN from "bn.js";
 
+import { acceptsProposal } from "@/lib/proposalNamespace";
 import { useProposalStatus } from "./useProposalStatus";
 
 export function useProposalInfo(pKey: PublicKey) {
@@ -48,9 +49,12 @@ export function useProposalInfo(pKey: PublicKey) {
     loadingVote;
   const noVotingPower = !isLoading && (!totalLocked || totalLocked.isZero());
   const voted = !loadingVote && voteWeights?.some((n) => n.gt(new BN(0)));
+  const isForeign =
+    !!registrar && !!proposal && !acceptsProposal(registrar, proposal);
 
   return {
     voted,
+    isForeign,
     completed,
     isFailed,
     isCancelled,
