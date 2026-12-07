@@ -32,7 +32,10 @@ export const VoteOptions: FC<{
   choices?: VoteChoiceWithMeta[];
   maxChoicesPerVoter: number;
   proposalKey: PublicKey;
-}> = ({ choices = [], maxChoicesPerVoter, proposalKey }) => {
+  // False when the registrar refuses this proposal's namespace. Votes then
+  // fail, but owners can still relinquish earlier votes.
+  votingAllowed: boolean;
+}> = ({ choices = [], maxChoicesPerVoter, proposalKey, votingAllowed }) => {
   const [currVote, setCurrVote] = useState(0);
   const { didVote, canVote, loading: voting, voters } = useVote(proposalKey);
 
@@ -45,7 +48,7 @@ export const VoteOptions: FC<{
       ),
     [positions],
   );
-  const canProxy = !!unproxiedPositions?.length;
+  const canProxy = votingAllowed && !!unproxiedPositions?.length;
 
   const positionMints = useMemo(
     () => positions?.map((p) => p.mint.toBase58()) || [],
@@ -83,7 +86,7 @@ export const VoteOptions: FC<{
   };
 
   const handleVote = (choice: VoteChoiceWithMeta) => async () => {
-    if (canVote(choice.index)) {
+    if (votingAllowed && canVote(choice.index)) {
       await castVote(choice, confirmMaxChoices);
     }
   };
@@ -124,7 +127,9 @@ export const VoteOptions: FC<{
       </div>
       <div className="flex flex-col p-4 bg-gray-700 rounded-sm gap-2">
         <p className="text-sm">
-          Vote by clicking on an option below. Click again to remove your vote.
+          {votingAllowed
+            ? "Vote by clicking on an option below. Click again to remove your vote."
+            : "This proposal belongs to another organization, so your positions cannot vote on it. Click an option you voted for to remove your vote."}
         </p>
         {canProxy && (
           <>
@@ -171,7 +176,7 @@ export const VoteOptions: FC<{
           option={r}
           voters={voters?.[r.index] || []}
           didVote={didVote?.[r.index]}
-          canVote={!!canVote(r.index)}
+          canVote={votingAllowed && !!canVote(r.index)}
           canRelinquishVote={!!canRelinquishVote(r.index)}
           onVote={handleVote(r)}
           onRelinquishVote={handleRelinquish(r)}

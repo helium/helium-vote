@@ -361,24 +361,16 @@ export const Proposal: FC<{
                           </div>
                         </div>
                       )}
-                      {isForeign && !completed && (
-                        <div className="flex flex-col p-3 rounded-sm bg-slate-500">
-                          <p>
-                            This proposal belongs to another organization.
-                            Positions in this registrar cannot vote on it.
-                          </p>
-                        </div>
-                      )}
                       {connected &&
                         !noVotingPower &&
                         !completed &&
-                        !isForeign &&
                         proposal &&
                         votingResults && (
                           <VoteOptions
                             choices={votingResults.results}
                             maxChoicesPerVoter={proposal!.maxChoicesPerVoter}
                             proposalKey={pKey}
+                            votingAllowed={!isForeign}
                           />
                         )}
                       {(completed || (connected && !noVotingPower && voted)) &&
