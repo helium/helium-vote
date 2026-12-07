@@ -29,7 +29,7 @@
     "@helium/proposal-sdk": "^0.1.6",
     "@helium/spl-utils": "^0.16.1",
     "@helium/state-controller-sdk": "^0.1.6",
-    "@helium/tuktuk-sdk": "^0.1.1",
+    "@helium/tuktuk-sdk": "^0.1.2",
     "@helium/voter-stake-registry-hooks": "^0.14.4",
     "@helium/voter-stake-registry-sdk": "^0.13.3",
     "@jup-ag/jup-mobile-adapter": "^0.0.2",
