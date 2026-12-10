@@ -308,10 +308,10 @@
     "@solana/web3.js" "^1.91.1"
     react-async-hook "^4.0.0"
 
-"@helium/account-fetch-cache@0.10.0-alpha.3", "@helium/account-fetch-cache@^0.11.16", "@helium/account-fetch-cache@^0.11.17", "@helium/account-fetch-cache@^0.11.18":
-  version "0.11.17"
-  resolved "https://registry.yarnpkg.com/@helium/account-fetch-cache/-/account-fetch-cache-0.11.17.tgz#ff2fdb883f2c5b66448a99561cf6379e71a2d1bb"
-  integrity sha512-phg6QZMT4RkbnydDr3HXcmqFrVGIHFssYy2MaH8OlQTFpTLpf2jy9geN888M4Y0DqxaqpXRcKU+v7U0QKhPxuw==
+"@helium/account-fetch-cache@0.10.0-alpha.3", "@helium/account-fetch-cache@^0.11.16", "@helium/account-fetch-cache@^0.11.18":
+  version "0.11.18"
+  resolved "https://registry.yarnpkg.com/@helium/account-fetch-cache/-/account-fetch-cache-0.11.18.tgz#5a69e6dc032e141519f5c62a13b017115ce98ec7"
+  integrity sha512-93AO5YeIhPfp0Ao09H8Rgbjtn51+fDFbrbFPAPSecdC2WFd490KYNq8VhUJxGcCU7Zo0Vesd6wzOSELvVUHTJw==
   dependencies:
     "@solana/web3.js" "^1.99.0"
 
@@ -391,15 +391,15 @@
     "@helium/tuktuk-sdk" "^0.1.2"
     js-sha256 "^0.11.0"
 
-"@helium/helium-react-hooks@^0.10.0-alpha.3", "@helium/helium-react-hooks@^0.12.0", "@helium/helium-react-hooks@^0.12.2":
-  version "0.12.0"
-  resolved "https://registry.yarnpkg.com/@helium/helium-react-hooks/-/helium-react-hooks-0.12.0.tgz#6b1c7683dfdad08f09bc138d8df0b6c0ffc5421b"
-  integrity sha512-nLc3Vh66Z4KRNAdxiftVwz4ObdyoexhuY8TuZh1NJ0NmoJSAGLTEM3rZWwWOS2YJON7aR0sKQF7fNXFjm4w0pw==
+"@helium/helium-react-hooks@^0.10.0-alpha.3", "@helium/helium-react-hooks@^0.12.2":
+  version "0.12.2"
+  resolved "https://registry.yarnpkg.com/@helium/helium-react-hooks/-/helium-react-hooks-0.12.2.tgz#8285b59447cd3912e20c0b5c1735b802f1609fd3"
+  integrity sha512-fFFslOYT3x88olLFhPFuFs1Umc4fULh+Z/2WpvZsjJtSSphEaRekZCXs+Dt5kdPiduu0buuhqiMonCpCXk/hxA==
   dependencies:
     "@anchor-lang/core" "^0.31.2"
-    "@helium/account-fetch-cache" "^0.11.17"
+    "@helium/account-fetch-cache" "^0.11.18"
     "@helium/account-fetch-cache-hooks" "^0.11.16"
-    "@helium/spl-utils" "^0.14.0"
+    "@helium/spl-utils" "^0.16.0"
     "@solana/spl-token" "^0.3.8"
     "@solana/web3.js" "^1.91.1"
     bs58 "^4.0.1"
@@ -549,7 +549,7 @@
     "@helium/anchor-resolvers" "^0.10.0-alpha.6"
     "@helium/modular-governance-idls" "^0.1.6"
 
-"@helium/spl-utils@^0.14.0", "@helium/spl-utils@^0.16.1":
+"@helium/spl-utils@^0.16.0", "@helium/spl-utils@^0.16.1":
   version "0.16.1"
   resolved "https://registry.yarnpkg.com/@helium/spl-utils/-/spl-utils-0.16.1.tgz#c92961b27e54fb8ab4957ca1758ac87812af5161"
   integrity sha512-3i5G/Ap5qInHYN3C55s0vl/erAbWleBqXSX6PdVwB+7jeKyelfIbdpaXCi9cnjxQ38E6Ed1GzmhhkDU63kp9gQ==
