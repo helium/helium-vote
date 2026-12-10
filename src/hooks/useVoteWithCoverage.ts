@@ -101,10 +101,20 @@ export const useVoteWithCoverage = ({
         // 3. Submit. A user cancel or all-positions-skipped short-circuits, but
         //    any other failure (including a partial batch landing) falls through
         //    to coverage verification — the markers are ground truth.
+        // A failed rebuild sends nothing, so its error (for example a full
+        // task queue) goes to the outer toast instead of to verification.
+        let built: typeof prepared;
+        try {
+          built = reusable ?? (await voteMutation.prepare(params));
+        } catch (e) {
+          if (!isAllPositionsSkippedError(e)) throw e;
+          reportAllSkipped(readSkippedFromError(e));
+          return;
+        }
         try {
           // A rebuild after the dialog may skip newly-capped positions, so
           // take the submit's skip report over the stale prepare's.
-          initialSkipped = await submitVote(reusable);
+          initialSkipped = await submitVote(built);
         } catch (e) {
           if (e instanceof WalletSignTransactionError) return;
           if (isAllPositionsSkippedError(e)) {

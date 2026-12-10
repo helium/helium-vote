@@ -242,6 +242,7 @@ export const Proposal: FC<{
   const pKey = useMemo(() => new PublicKey(proposalKey), [proposalKey]);
   const {
     voted,
+    isForeign,
     completed,
     isCancelled,
     noVotingPower,
@@ -369,6 +370,7 @@ export const Proposal: FC<{
                             choices={votingResults.results}
                             maxChoicesPerVoter={proposal!.maxChoicesPerVoter}
                             proposalKey={pKey}
+                            votingAllowed={!isForeign}
                           />
                         )}
                       {(completed || (connected && !noVotingPower && voted)) &&
